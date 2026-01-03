@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Work Sans";
+  src: url("../assets/fonts/WorkSans-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../assets/fonts/WorkSans-Italic-VariableFont_wght.ttf")
+    format("truetype-variations");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -102,6 +118,10 @@ body {
 }
 .faq-question.active img {
   content: url("../assets/images/icon-minus.svg");
+}
+.faq-question:hover {
+  color: var(--violet-600);
+  cursor: pointer;
 }
 .faq-answer {
   font: var(--text-preset-3);
