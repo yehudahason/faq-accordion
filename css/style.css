@@ -1,17 +1,17 @@
 @font-face {
   font-family: "Work Sans";
-  src: url("../assets/fonts/WorkSans-VariableFont_wght.ttf")
-    format("truetype-variations");
+  src: url("../assets/fonts/WorkSans-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Work Sans";
-  src: url("../assets/fonts/WorkSans-Italic-VariableFont_wght.ttf")
-    format("truetype-variations");
+  src: url("../assets/fonts/WorkSans-Italic-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: italic;
+  font-display: swap;
 }
 
 * {
@@ -21,199 +21,231 @@
 }
 
 :root {
-  /* Purple */
   --purple-950: #301534;
   --purple-600: #8b6990;
   --purple-100: #f8eeff;
-
-  /* Violet */
   --violet-600: #ad28eb;
-
+  --white: #ffffff;
   --font-sans: "Work Sans", sans-serif;
-
-  /* Text Preset 1 – Heading */
-  --text-preset-1: 700 56px/66px var(--font-sans);
-
-  /* Text Preset 2 – Body Large */
-  --text-preset-2: 600 18px/21px var(--font-sans);
-
-  /* Text Preset 3 – Body */
-  --text-preset-3: 400 16px/24px var(--font-sans);
-
-  --text-preset-4: 700 32px var(--font-sans);
-
-  font-size: 16px;
+  --text-preset-1: 700 3.5rem/1.18 var(--font-sans);
+  --text-preset-2: 600 1.125rem/1.2 var(--font-sans);
+  --text-preset-3: 400 1rem/1.5 var(--font-sans);
+  --text-preset-4: 700 2rem/1.2 var(--font-sans);
 }
 
 body {
-  margin: 0;
-  padding: 0;
   font: var(--text-preset-3);
   background-color: var(--purple-100);
   color: var(--purple-950);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-.main {
-  flex: 1;
-  position: relative;
-  width: 100%;
-  max-width: 1920px;
-  min-height: 100vh;
-  padding: 24px;
-  box-sizing: border-box;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
+/* Keep the card in normal document flow so expanded answers can grow. */
+.main {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Viewport-relative dimensions keep the decorative background anchored and
+   proportionally sized while the page content is zoomed or scrolled. */
 .background-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 320px;
-  background-image: url("../assets/images/background-pattern-desktop.svg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: top center;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 35.5556vh;
+  height: 35.5556svh;
+  background: var(--purple-950) url("../assets/images/background-pattern-desktop.svg")
+    no-repeat top center / cover;
+  pointer-events: none;
 }
+
 .faq-section {
-  position: absolute;
-  top: 160px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 32px 40px;
+  position: relative;
+  background-color: var(--white);
+  border-radius: 1rem;
+  box-shadow: 0 32px 56px rgba(80, 0, 118, 0.1);
+  padding: 2.5rem;
   width: 100%;
-  max-width: 600px;
-  z-index: 1;
-  height: auto;
+  max-width: 37.5rem;
 }
+
 .faq-title {
   font: var(--text-preset-1);
-  color: var(--purple-950);
-  /* margin-bottom: 8px; */
   display: flex;
-  gap: 16px;
+  gap: 1.5rem;
   align-items: center;
-  padding: 13px 0;
+  margin-bottom: 2rem;
 }
+
 .faq-title img {
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
 }
+
+.faq-item + .faq-item {
+  border-top: 1px solid var(--purple-100);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
 .faq-question {
   width: 100%;
+  min-height: 30px;
   background: none;
   border: none;
   text-align: left;
   font: var(--text-preset-2);
   color: var(--purple-950);
-  padding: 16px 0;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1.5rem;
+  overflow-wrap: anywhere;
 }
-.faq-question.active img {
-  content: url("../assets/images/icon-minus.svg");
+
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
 }
-.faq-question:hover {
+
+.arrow-icon {
+  display: block;
+  width: 30px;
+  height: 31px;
+}
+
+.faq-question:hover,
+.faq-question:focus-visible {
   color: var(--violet-600);
-  cursor: pointer;
 }
+
+:where(.faq-question, .attribution a):focus-visible {
+  outline: 2px solid var(--purple-950);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
 .faq-answer {
   font: var(--text-preset-3);
   color: var(--purple-600);
-  padding: 0;
-  max-height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  transition:
-    max-height 0.3s ease,
-    padding 0.3s ease;
+  margin-top: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
-.faq-answer.active {
-  padding: 24px 0;
-  max-height: 500px;
-  visibility: visible;
+.faq-answer[hidden] {
+  display: none;
 }
+
 .attribution {
+  position: relative;
+  background-color: var(--purple-100);
   width: 100%;
   font-size: 0.9rem;
   text-align: center;
   padding: 1rem;
-
-  color: rgb(77, 65, 48);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--purple-950);
 }
 
-/* Links */
 .attribution a {
   margin: 0 0.25rem;
-  text-decoration: none;
   font-weight: 600;
-  color: rgb(230, 82, 28);
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
+  color: var(--purple-950);
+  text-underline-offset: 0.15em;
 }
 
 .attribution a:hover {
-  opacity: 0.8;
-  text-decoration: underline;
+  color: #a323dc;
 }
 
-/* Separator dot */
 .separator {
   margin: 0 0.5rem;
-  opacity: 0.6;
 }
 
-/* Year flicker effect */
 .year {
   margin-left: 0.5rem;
   font-weight: 600;
-  display: inline-block;
-  animation: flicker 1s step-end infinite;
-  color: rgb(219, 89, 42);
-}
-
-/* Flicker animation */
-@keyframes flicker {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    opacity: 1;
-  }
 }
 
 @media (max-width: 620px) {
   .faq-section {
-    padding: 24px;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
   }
-  .background-img {
-    background-image: url("../assets/images/background-pattern-mobile.svg");
-  }
+
   .faq-title {
     font: var(--text-preset-4);
-    margin-bottom: 24px;
+    margin-bottom: 1.5rem;
   }
+
+  .faq-title img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .faq-item + .faq-item {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+  }
+
   .faq-question {
-    font: var(--text-preset-3);
-    font-weight: 600;
+    font: 600 1rem/1.2 var(--font-sans);
   }
+
   .faq-answer {
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
+/* Choose the background by viewport shape, not its CSS pixel width.
+   Desktop zoom changes the CSS width but keeps the aspect ratio. */
+@media (max-aspect-ratio: 3/4) {
+  .background-img {
+    height: 28.5714vh;
+    height: 28.5714svh;
+    background-image: url("../assets/images/background-pattern-mobile.svg");
+  }
+}
+
+/* Use system colors and a text symbol when a user enables high contrast. */
+@media (forced-colors: active) {
+  .faq-section {
+    border: 1px solid CanvasText;
+  }
+
+  .faq-item + .faq-item {
+    border-color: CanvasText;
+  }
+
+  .faq-icon {
+    border: 1px solid ButtonText;
+    border-radius: 50%;
+    color: ButtonText;
+  }
+
+  .faq-icon img {
+    display: none;
+  }
+
+  .faq-icon::before {
+    content: "+";
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .faq-question[aria-expanded="true"] .faq-icon::before {
+    content: "−";
+  }
+
+  :where(.faq-question, .attribution a):focus-visible {
+    outline-color: Highlight;
   }
 }

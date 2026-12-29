@@ -19,22 +19,39 @@
   </head>
   <body>
     <main class="main">
-      <div class="background-img"></div>
+      <div class="background-img" aria-hidden="true"></div>
       <section class="faq-section">
         <h1 class="faq-title">
-          <img src="./assets/images/icon-star.svg" alt="star" /> FAQs
+          <img src="./assets/images/icon-star.svg" alt="" /> FAQs
         </h1>
         <div class="faq-container">
           <div class="faq-item">
-            <button class="faq-question active">
-              What is Frontend Mentor, and how will it help me?
-              <img
-                src="./assets/images/icon-plus.svg"
-                alt="arrow down icon"
-                class="arrow-icon"
-              />
-            </button>
-            <div class="faq-answer active">
+            <h2 class="faq-heading">
+              <button
+                class="faq-question"
+                type="button"
+                id="faq-question-1"
+                aria-expanded="true"
+                aria-controls="faq-answer-1"
+              >
+                What is Frontend Mentor, and how will it help me?
+                <span class="faq-icon" aria-hidden="true">
+                  <img
+                    src="./assets/images/icon-minus.svg"
+                    alt=""
+                    class="arrow-icon"
+                    width="30"
+                    height="31"
+                  />
+                </span>
+              </button>
+            </h2>
+            <div
+              class="faq-answer"
+              id="faq-answer-1"
+              role="region"
+              aria-labelledby="faq-question-1"
+            >
               <p>
                 Frontend Mentor offers realistic coding challenges to help
                 developers improve their frontend coding skills with projects in
@@ -45,15 +62,33 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
-              Is Frontend Mentor free?
-              <img
-                src="./assets/images/icon-plus.svg"
-                alt="arrow down icon"
-                class="arrow-icon"
-              />
-            </button>
-            <div class="faq-answer">
+            <h2 class="faq-heading">
+              <button
+                class="faq-question"
+                type="button"
+                id="faq-question-2"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+              >
+                Is Frontend Mentor free?
+                <span class="faq-icon" aria-hidden="true">
+                  <img
+                    src="./assets/images/icon-plus.svg"
+                    alt=""
+                    class="arrow-icon"
+                    width="30"
+                    height="31"
+                  />
+                </span>
+              </button>
+            </h2>
+            <div
+              class="faq-answer"
+              id="faq-answer-2"
+              role="region"
+              aria-labelledby="faq-question-2"
+              hidden
+            >
               <p>
                 Yes, Frontend Mentor offers both free and premium coding
                 challenges, with the free option providing access to a range of
@@ -63,15 +98,33 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
-              Can I use Frontend Mentor projects in my portfolio?
-              <img
-                src="./assets/images/icon-plus.svg"
-                alt="arrow down icon"
-                class="arrow-icon"
-              />
-            </button>
-            <div class="faq-answer">
+            <h2 class="faq-heading">
+              <button
+                class="faq-question"
+                type="button"
+                id="faq-question-3"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+              >
+                Can I use Frontend Mentor projects in my portfolio?
+                <span class="faq-icon" aria-hidden="true">
+                  <img
+                    src="./assets/images/icon-plus.svg"
+                    alt=""
+                    class="arrow-icon"
+                    width="30"
+                    height="31"
+                  />
+                </span>
+              </button>
+            </h2>
+            <div
+              class="faq-answer"
+              id="faq-answer-3"
+              role="region"
+              aria-labelledby="faq-question-3"
+              hidden
+            >
               <p>
                 Yes, you can use projects completed on Frontend Mentor in your
                 portfolio. It's an excellent way to showcase your skills to
@@ -81,15 +134,33 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
-              How can I get help if I'm stuck on a challenge?
-              <img
-                src="./assets/images/icon-plus.svg"
-                alt="arrow down icon"
-                class="arrow-icon"
-              />
-            </button>
-            <div class="faq-answer">
+            <h2 class="faq-heading">
+              <button
+                class="faq-question"
+                type="button"
+                id="faq-question-4"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+              >
+                How can I get help if I'm stuck on a challenge?
+                <span class="faq-icon" aria-hidden="true">
+                  <img
+                    src="./assets/images/icon-plus.svg"
+                    alt=""
+                    class="arrow-icon"
+                    width="30"
+                    height="31"
+                  />
+                </span>
+              </button>
+            </h2>
+            <div
+              class="faq-answer"
+              id="faq-answer-4"
+              role="region"
+              aria-labelledby="faq-question-4"
+              hidden
+            >
               <p>
                 The best place to get help is inside Frontend Mentor's Discord
                 community. There's a help channel where you can ask questions
@@ -110,7 +181,7 @@
       >
         @Yehuda Hason
       </a>
-      <span class="year" aria-hidden="true"> 2026 </span>
+      <span class="year"> 2026 </span>
     </footer>
   </body>
 </html>
